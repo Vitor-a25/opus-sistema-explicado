@@ -1,0 +1,111 @@
+/* ============================================================
+   OPUS - auth.css
+   Estilos das paginas de autenticacao: login.php e cadastro.php
+   Usa backdrop-filter (desfoque de fundo) para visual moderno
+   ============================================================ */
+
+/* Reset basico */
+* { margin:0; padding:0; box-sizing:border-box }
+
+body {
+  font-family: Poppins, Arial, sans-serif;
+  color: #fff;
+  /* Fundo com gradiente radial: roxo escuro no centro, preto nas bordas */
+  background: radial-gradient(circle at top, #3b0764, #08001d 55%, #030013);
+  min-height: 100vh; /* Ocupa pelo menos 100% da altura da tela */
+}
+
+a { color: #d8b4fe; text-decoration: none } /* Links em roxo claro */
+
+/* Container principal que centraliza o formulario */
+.auth {
+  min-height: 100vh;
+  display: grid;
+  place-items: center; /* Centraliza horizontal e verticalmente */
+  padding: 24px;
+}
+
+/* Card do formulario com efeito de vidro (glassmorphism) */
+.auth-card {
+  width: 100%;
+  max-width: 460px;               /* Largura maxima para formulario simples */
+  background: rgba(255,255,255,.09); /* Fundo semitransparente */
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 30px;
+  padding: 42px;
+  box-shadow: 0 25px 70px rgba(0,0,0,.35); /* Sombra profunda */
+  backdrop-filter: blur(18px);    /* Desfoca o fundo por tras do card */
+}
+
+/* Versao maior do card para formularios com mais campos (empresa/cliente) */
+.auth-card.large { max-width: 620px }
+
+/* Logo "OPUS" centralizado no topo do card */
+.brand {
+  display: block;
+  text-align: center;
+  color: #fff;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+}
+
+.auth-card h1 { text-align:center; font-size:30px; margin-bottom:10px }
+.auth-card p  { text-align:center; color:rgba(255,255,255,.7); margin-bottom:28px }
+
+/* Formulario em grid com gap entre os campos */
+form { display:grid; gap:16px }
+
+/* Label com texto acima do input */
+label {
+  display: grid;
+  gap: 8px;
+  color: rgba(255,255,255,.85);
+  font-size: 14px;
+}
+
+/* Estilo dos campos de formulario */
+input, select {
+  width: 100%;
+  padding: 15px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.15);
+  background: rgba(255,255,255,.1); /* Fundo levemente visivel */
+  color: #fff;
+  outline: 0; /* Remove borda azul do navegador ao focar */
+}
+
+/* Opcoes do select precisam de fundo solido para ser legivel */
+select option { color: #111 }
+
+/* Botao de submit com gradiente roxo */
+button {
+  padding: 15px;
+  border: 0;
+  border-radius: 999px; /* Formato pilula */
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .3s;
+}
+button:hover { transform: translateY(-3px) } /* Sobe ao passar o mouse */
+
+/* Texto "Ja possui conta?" centralizado */
+span {
+  display: block;
+  text-align: center;
+  margin-top: 24px;
+  color: rgba(255,255,255,.72);
+}
+
+/* Grid de 2 colunas para campos lado a lado (nome + telefone, etc.) */
+.two { display:grid; grid-template-columns:1fr 1fr; gap:14px }
+
+/* Responsividade: celulares menores */
+@media(max-width:640px) {
+  .auth-card { padding:30px 22px }         /* Menos padding */
+  .two { grid-template-columns: 1fr }      /* 2 colunas viram 1 */
+}
